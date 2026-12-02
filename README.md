@@ -1,0 +1,1 @@
+# ﻿Lịch sử giá các mã trong VN30 dùng cho Quant Connect
