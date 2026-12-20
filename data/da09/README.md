@@ -1,6 +1,6 @@
 # Giá lịch sử dùng trong nghiên cứu DA09
 
-Các tệp này phục vụ bài toán dự báo độ biến động trong năm phiên tiếp theo của MBB, TCB và VCB. Mốc kết thúc dữ liệu là ngày 07/12/2026. Ngày và giờ theo giờ Việt Nam (UTC+7). [Bảng kiểm kê](coverage.csv) ghi số dòng dữ liệu, phạm vi thời gian và mã SHA-256 của từng tệp.
+Các tệp này phục vụ bài toán dự báo độ biến động trong năm phiên tiếp theo của MBB, TCB và VCB. Mẫu nghiên cứu chính kết thúc ngày 07/12/2026. Phần [mô phỏng bổ sung](#mô-phỏng-bổ-sung) có dữ liệu riêng đến 18/12/2026. Ngày và giờ theo giờ Việt Nam (UTC+7). [Bảng kiểm kê](coverage.csv) ghi số dòng dữ liệu, phạm vi thời gian và mã SHA-256 của từng tệp thuộc mẫu chính.
 
 | Tệp | Phạm vi | Dòng | Sử dụng |
 |---|---|---:|---|
@@ -27,3 +27,13 @@ Tệp một giờ toàn kỳ đã bao gồm các dòng của mẫu ban đầu. C
 4. **Mục tiêu dự báo.** Tính lợi suất logarit từ giá đóng cửa ngày trên toàn bộ lịch SSI trước khi lọc theo độ đầy đủ của nến giờ. Mục tiêu tại ngày t là độ lệch chuẩn mẫu của năm lợi suất ngày kế tiếp, tính bằng %. Chỉ huấn luyện bằng các dòng có ngày kết thúc kỳ mục tiêu trước t.
 
 Nghiên cứu dùng 297 phiên đầu để xác lập mẫu ban đầu, 99 phiên tiếp theo để xác thực và 99 phiên cuối để kiểm tra. Mỗi giai đoạn 99 phiên có 94 ngày lập dự báo đủ kết quả năm phiên trong cùng giai đoạn.
+
+## Mô phỏng bổ sung
+
+Thư mục [replay_20261218](replay_20261218/) lưu riêng chín phiên từ 08/12 đến 18/12/2026. Dữ liệu này phục vụ mô phỏng sau khi đã quan sát kết quả. Khi tái lập hai giai đoạn lịch sử của mẫu chính, chỉ dùng các tệp trong bảng ở đầu trang.
+
+- Ghép [36 dòng giá ngày SSI](replay_20261218/daily_20261208_20261218.csv) với `1d/ssi_daily.csv` theo cột `symbol` và `ts`.
+- Ghép [135 nến giờ VCI](replay_20261218/hourly_20261208_20261218.csv) với `1h/vci_1h_full.csv` theo cột `symbol` và `time`.
+- Nối thêm dòng, sắp xếp theo mã và thời gian, kiểm tra khóa không trùng rồi tính lại biến trên toàn chuỗi 504 phiên. Xem [mã SHA-256 của hai tệp bổ sung](replay_20261218/coverage.csv).
+
+Sau ngày 07/12 có bốn ngày gốc đủ năm phiên tiếp theo để đối chiếu, từ 08/12 đến 11/12. Các kỳ này chồng lấn. Chưa có dữ liệu nến 15 phút cho phần mô phỏng bổ sung.
